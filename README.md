@@ -43,19 +43,12 @@ A Next.js application that helps students learn prompt engineering through pract
 - **Level 6**: Custom metric computation
 - **Level 7**: Multi-constraint optimization
 
-## Project Structure
+## Features
 
-```
-├── app/
-│   ├── api/
-│   │   └── llm/        # OpenRouter API integration
-│   ├── game/          # Main game interface
-│   └── lab/           # Model comparison lab
-├── components/        # Reusable UI components
-├── lib/              # Utilities and helpers
-└── public/
-    └── data/         # JSON data files
-```
+- Interactive prompt engineering challenges
+- Real-time validation against expected outputs
+- Progress tracking with localStorage
+- Support for multiple LLM models via OpenRouter
 
 ## Available Models
 
