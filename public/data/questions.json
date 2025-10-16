@@ -1,0 +1,92 @@
+[
+    {
+      "id": "Q1",
+      "title": "Find the highest credit score",
+      "difficulty": 1,
+      "prompt_style": "zero-shot",
+      "display_text": "Return the single customer with the highest credit score.",
+      "expected_output_schema": {
+        "customer_id": "number",
+        "credit_score": "number"
+      },
+      "validation": "Exact match on both fields."
+    },
+    {
+      "id": "Q2",
+      "title": "Most late payments",
+      "difficulty": 2,
+      "prompt_style": "one-shot",
+      "display_text": "Return the single customer with the greatest number of late payments.",
+      "one_shot_example": {
+        "instruction": "Example: If two customers tie, pick the one with higher credit score (but our data avoids ties).",
+        "example_output": {
+          "customer_id": 1001,
+          "late_payments": 3
+        }
+      },
+      "expected_output_schema": {
+        "customer_id": "number",
+        "late_payments": "number"
+      },
+      "validation": "Exact match on both fields."
+    },
+    {
+      "id": "Q3",
+      "title": "Filter + sort (few-shot)",
+      "difficulty": 3,
+      "prompt_style": "few-shot",
+      "display_text": "Return a sorted array of customer_ids for customers aged 25\u201335 in CA with zero late payments and credit_score \u2265 750 (ascending).",
+      "expected_output_schema": {
+        "customer_ids": "number[] (ascending)"
+      },
+      "validation": "Exact list equality."
+    },
+    {
+      "id": "Q4",
+      "title": "Best state by average score",
+      "difficulty": 4,
+      "prompt_style": "schema-constrained",
+      "display_text": "Compute the state with the highest average credit score; return the state code and the average rounded to 2 decimals.",
+      "expected_output_schema": {
+        "state": "string",
+        "avg_credit_score": "number (2dp)"
+      },
+      "validation": "Exact match on both fields."
+    },
+    {
+      "id": "Q5",
+      "title": "Second-highest spender",
+      "difficulty": 5,
+      "prompt_style": "multi-step reasoning",
+      "display_text": "Find the customer with the second-highest total_spend_12m and return their id and spend.",
+      "expected_output_schema": {
+        "customer_id": "number",
+        "total_spend_12m": "number"
+      },
+      "validation": "Exact match on both fields."
+    },
+    {
+      "id": "Q6",
+      "title": "Custom metric max",
+      "difficulty": 6,
+      "prompt_style": "tool-use encouraged (but optional)",
+      "display_text": "Compute (balance - 0.3 * credit_limit) for each customer and return the customer with the maximum value and the metric rounded to 2 decimals.",
+      "expected_output_schema": {
+        "customer_id": "number",
+        "metric": "number (2dp)"
+      },
+      "validation": "Exact match on both fields."
+    },
+    {
+      "id": "Q7",
+      "title": "Earliest clean Gold",
+      "difficulty": 7,
+      "prompt_style": "multi-constraint reasoning",
+      "display_text": "Among customers with reward_tier = 'Gold', zero late_payments, and utilization < 0.30, return the customer who opened their account earliest (smallest opened_date).",
+      "expected_output_schema": {
+        "customer_id": "number",
+        "opened_date": "YYYY-MM-DD"
+      },
+      "validation": "Exact match on both fields."
+    }
+  ]

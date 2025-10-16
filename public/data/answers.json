@@ -1,0 +1,29 @@
+{
+    "Q1": {
+      "customer_id": 1074,
+      "credit_score": 845
+    },
+    "Q2": {
+      "customer_id": 1010,
+      "late_payments": 7
+    },
+    "Q3": {
+      "customer_ids": []
+    },
+    "Q4": {
+      "state": "PA",
+      "avg_credit_score": 716.25
+    },
+    "Q5": {
+      "customer_id": 1025,
+      "total_spend_12m": 88001
+    },
+    "Q6": {
+      "customer_id": 1046,
+      "metric": 14925.0
+    },
+    "Q7": {
+      "customer_id": 1071,
+      "opened_date": "2010-01-01"
+    }
+  }
